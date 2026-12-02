@@ -1,0 +1,124 @@
+{
+  "name": "dotnet-tools",
+  "displayName": ".NET Developer Tools",
+  "description": "Discover and run local .NET projects from VS Code.",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=18"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:dotnetTools.projects",
+    "onCommand:dotnetTools.refreshProjects",
+    "onCommand:dotnetTools.build",
+    "onCommand:dotnetTools.test",
+    "onCommand:dotnetTools.run",
+    "onCommand:dotnetTools.watch",
+    "onCommand:dotnetTools.stop"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dotnetTools.refreshProjects",
+        "title": ".NET Developer Tools: Refresh Projects",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dotnetTools.build",
+        "title": ".NET Developer Tools: Build Project",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "dotnetTools.test",
+        "title": ".NET Developer Tools: Test Project",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "dotnetTools.run",
+        "title": ".NET Developer Tools: Run Project",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dotnetTools.watch",
+        "title": ".NET Developer Tools: Watch Project",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "dotnetTools.stop",
+        "title": ".NET Developer Tools: Stop Project Process",
+        "icon": "$(debug-stop)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "dotnetTools.projects",
+          "name": ".NET Projects"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "dotnetTools.projects",
+        "contents": "No .NET projects found. [Refresh](command:dotnetTools.refreshProjects) to scan this workspace."
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "dotnetTools.refreshProjects",
+          "when": "view == dotnetTools.projects",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "dotnetTools.build",
+          "when": "view == dotnetTools.projects && (viewItem == dotnetProject || viewItem == dotnetSolution)",
+          "group": "inline@1"
+        },
+        {
+          "command": "dotnetTools.test",
+          "when": "view == dotnetTools.projects && (viewItem == dotnetProject || viewItem == dotnetSolution)",
+          "group": "inline@2"
+        },
+        {
+          "command": "dotnetTools.run",
+          "when": "view == dotnetTools.projects && viewItem == dotnetProject",
+          "group": "inline@3"
+        },
+        {
+          "command": "dotnetTools.watch",
+          "when": "view == dotnetTools.projects && viewItem == dotnetProject",
+          "group": "inline@4"
+        },
+        {
+          "command": "dotnetTools.stop",
+          "when": "view == dotnetTools.projects && (viewItem == dotnetProject || viewItem == dotnetSolution)",
+          "group": "inline@5"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "compile": "npm run check-types && node esbuild.js",
+    "build": "npm run compile",
+    "watch": "node esbuild.js --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/vscode": "^1.98.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

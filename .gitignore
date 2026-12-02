@@ -10,6 +10,12 @@
 *.userosscache
 *.sln.docstates
 .azure 
+
+# VS Code extension build output
+dist/
+coverage/
+*.vsix
+.vscode-test/
 .dotnet
 
 # User-specific files (MonoDevelop/Xamarin Studio)
